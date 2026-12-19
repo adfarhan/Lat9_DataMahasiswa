@@ -238,7 +238,7 @@ public class FormMahasiswa extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblRataIpk)
                     .addComponent(lblJumlah))
-                .addContainerGap(24, Short.MAX_VALUE))
+                .addContainerGap(60, Short.MAX_VALUE))
         );
 
         pack();
@@ -249,6 +249,12 @@ public class FormMahasiswa extends javax.swing.JFrame {
             if (selectedIndex == -1) {
             JOptionPane.showMessageDialog(this, "Pilih baris mahasiswa di tabel terlebih dahulu!");
             return;
+        }
+        for (int i = 0; i < daftarMahasiswa.size(); i++) {
+            if (i != selectedIndex && daftarMahasiswa.get(i).getNim().equalsIgnoreCase(txtNim.getText().trim())) {
+                JOptionPane.showMessageDialog(this, "NIM sudah dipakai mahasiswa lain!");
+                return;
+            }
         }
         try {
             double ipk = Double.parseDouble(txtIpk.getText().trim());
@@ -280,9 +286,20 @@ public class FormMahasiswa extends javax.swing.JFrame {
                 "Peringatan", JOptionPane.WARNING_MESSAGE);
             return;
         }
+        
+        // --- Cek NIM duplikat dengan for-each ---
+        for (Mahasiswa m : daftarMahasiswa) {
+            if (m.getNim().equalsIgnoreCase(nim)) {
+                JOptionPane.showMessageDialog(this,
+                    "NIM " + nim + " sudah terdaftar! Gunakan NIM lain.",
+                    "NIM Duplikat", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+        }
 
         try {
             double ipk = Double.parseDouble(txtIpk.getText().trim());
+            
             if (ipk < 0.0 || ipk > 4.0) {
                 JOptionPane.showMessageDialog(this, "IPK harus berada di rentang 0.00 - 4.00!",
                     "IPK Tidak Valid", JOptionPane.WARNING_MESSAGE);
